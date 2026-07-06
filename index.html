@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIO/GEO Research Support</title>
+  <meta name="description" content="AIO/GEO research support for AI search visibility, query clustering, citation analysis, and content action planning.">
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #5c6872;
+      --line: #d8e0e7;
+      --paper: #ffffff;
+      --soft: #f4f7f9;
+      --accent: #0b6bcb;
+      --teal: #087d73;
+      --gold: #af7a15;
+      --red: #b94444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav a {
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(360px, 0.96fr);
+      gap: 44px;
+      align-items: center;
+      padding: 70px 0 52px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 750;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 12px 0 18px;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 660px;
+      color: #33424d;
+      font-size: 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 14px;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .dashboard {
+      border: 1px solid var(--line);
+      background: var(--soft);
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(23, 32, 38, 0.12);
+    }
+
+    .dashboard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dashboard-title {
+      font-weight: 800;
+    }
+
+    .status {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      min-height: 92px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .chart {
+      display: grid;
+      grid-template-columns: 120px 1fr 42px;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bar {
+      height: 11px;
+      border-radius: 99px;
+      background: #dbe3ea;
+      overflow: hidden;
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .bar.teal i {
+      background: var(--teal);
+    }
+
+    .bar.gold i {
+      background: var(--gold);
+    }
+
+    section {
+      padding: 50px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .section-lead {
+      max-width: 760px;
+      margin: 0 0 26px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      padding: 18px;
+      background: #fff;
+      min-height: 168px;
+    }
+
+    .item h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .note {
+      padding: 18px;
+      border-left: 5px solid var(--accent);
+      background: var(--soft);
+      color: #2d3b45;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .list li {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    footer {
+      padding: 34px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 36px;
+      }
+
+      .grid,
+      .metric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .dashboard {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <div class="brand">
+        <div class="mark">AI</div>
+        <span>AIO/GEO Research Support</span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#scope">Scope</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#policy">Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="shell hero">
+      <div>
+        <div class="eyebrow">AI search visibility research</div>
+        <h1>AIO/GEO調査とAI回答での引用改善を支援します</h1>
+        <p class="lead">
+          AI Overview、Copilot Search、AI回答面での可視性を調査し、意図クラスタ、引用ドメイン、競合露出、改善アクションを整理するためのリサーチ支援ページです。
+        </p>
+        <div class="cta-row">
+          <a class="button primary" href="#scope">提供範囲を見る</a>
+          <a class="button" href="#policy">運用方針を見る</a>
+        </div>
+      </div>
+
+      <aside class="dashboard" aria-label="Research dashboard preview">
+        <div class="dashboard-top">
+          <div class="dashboard-title">Research Snapshot</div>
+          <div class="status">Active research workflow</div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><span>Query clusters</span><strong>30</strong></div>
+          <div class="metric"><span>AI surfaces</span><strong>2</strong></div>
+          <div class="metric"><span>Action types</span><strong>6</strong></div>
+        </div>
+        <div class="chart">
+          <span>Visibility gap</span>
+          <div class="bar"><i style="width: 72%"></i></div>
+          <strong>High</strong>
+        </div>
+        <div class="chart">
+          <span>Demand signal</span>
+          <div class="bar teal"><i style="width: 58%"></i></div>
+          <strong>Mid</strong>
+        </div>
+        <div class="chart">
+          <span>Content action</span>
+          <div class="bar gold"><i style="width: 84%"></i></div>
+          <strong>Ready</strong>
+        </div>
+      </aside>
+    </div>
+
+    <section id="scope">
+      <div class="shell">
+        <h2>Scope</h2>
+        <p class="section-lead">
+          検索広告運用そのものではなく、AI検索面で引用されるための調査、分析、改善計画に特化します。
+        </p>
+        <div class="grid">
+          <article class="item">
+            <h3>Query & Prompt Research</h3>
+            <p>検索キーワードだけでなく、AI回答で使われやすい自然言語プロンプトを意図クラスタ単位で整理します。</p>
+          </article>
+          <article class="item">
+            <h3>AI Visibility Analysis</h3>
+            <p>AI回答の有無、自社言及、引用順位、引用URL、競合ドメインを観測し、日次比較できる形にします。</p>
+          </article>
+          <article class="item">
+            <h3>Content Action Planning</h3>
+            <p>FAQ、比較表、一次情報、事例、内部リンク、既存ページ改善など、実行可能な施策へ落とし込みます。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="shell two-col">
+        <div>
+          <h2>Workflow</h2>
+          <p class="section-lead">
+            無理に検索ボリュームだけで判断せず、需要シグナル、AI回答発生、競合露出、事業価値を合わせて優先度を決めます。
+          </p>
+          <div class="note">
+            Current focus: Bing / Microsoft Advertising の検索需要シグナルを使い、Google Ads Keyword Plannerは広告アカウント運用後に追加します。
+          </div>
+        </div>
+        <ul class="list">
+          <li>1. 意図クラスタと代表プロンプトを設計</li>
+          <li>2. Bing系の検索需要シグナルとトレンドを確認</li>
+          <li>3. AI Overview / Copilot Searchで引用状況を観測</li>
+          <li>4. 未引用・低順位・競合優位の原因を整理</li>
+          <li>5. 既存ページ改善または新規コンテンツ案へ変換</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="policy">
+      <div class="shell">
+        <h2>Operating Policy</h2>
+        <div class="grid">
+          <article class="item">
+            <h3>No client domain misuse</h3>
+            <p>第三者や支援先のドメインを、許可なく広告アカウント作成や所有者確認に使用しません。</p>
+          </article>
+          <article class="item">
+            <h3>Research-first</h3>
+            <p>広告配信を前提にせず、まずはキーワード調査、需要評価、AI回答での可視性分析を目的にします。</p>
+          </article>
+          <article class="item">
+            <h3>Evidence-based</h3>
+            <p>観測日時、検索面、回答本文、引用URL、スクリーンショット等を分けて保存し、判断根拠を残します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <strong>AIO/GEO Research Support</strong><br>
+      Independent research support page for AI search visibility and content action planning.
+    </div>
+  </footer>
+</body>
+</html>
